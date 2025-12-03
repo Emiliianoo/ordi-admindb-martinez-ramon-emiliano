@@ -1,0 +1,128 @@
+Table categorias {
+  id int [pk, increment]
+  nombre varchar
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table proveedores {
+  id int [pk, increment]
+  nombre varchar
+  telefono varchar
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table productos {
+  id int [pk, increment]
+  nombre varchar
+  descripcion varchar
+  codigo varchar [unique]
+  precio decimal
+  id_categoria int
+  id_proveedor int
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table empleados {
+  id int [pk, increment]
+  nombre varchar
+  rol varchar
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table clientes {
+  id int [pk, increment]
+  nombre varchar
+  telefono varchar
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table almacenes {
+  id int [pk, increment]
+  nombre varchar
+  ciudad varchar
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table inventarios_movimientos {
+  id int [pk, increment]
+  id_producto int
+  id_empleado int
+  id_almacen int
+  tipo_movimiento varchar
+  cantidad int
+  fecha datetime
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table pedidos {
+  id int [pk, increment]
+  id_cliente int
+  fecha datetime
+  total decimal
+  id_almacen int
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Table pedidos_detalle {
+  id int [pk, increment]
+  id_pedido int
+  id_producto int
+  cantidad int
+  precio_unitario decimal
+
+  created_by int
+  created_at datetime
+  updated_by int
+  updated_at datetime
+  activo tinyint
+}
+
+Ref: productos.id_categoria > categorias.id
+Ref: productos.id_proveedor > proveedores.id
+Ref: inventarios_movimientos.id_producto > productos.id
+Ref: inventarios_movimientos.id_empleado > empleados.id
+Ref: inventarios_movimientos.id_almacen > almacenes.id
+Ref: pedidos.id_cliente > clientes.id
+Ref: pedidos.id_almacen > almacenes.id
+Ref: pedidos_detalle.id_pedido > pedidos.id
+Ref: pedidos_detalle.id_producto > productos.id

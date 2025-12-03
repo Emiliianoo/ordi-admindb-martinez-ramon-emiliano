@@ -1,0 +1,5 @@
+# ./mysql-conf.d/my-custom.cnf
+[mysqld]
+# ejemplos:
+max_connections = 200
+sql_mode = ""
